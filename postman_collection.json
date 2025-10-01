@@ -1,0 +1,246 @@
+{
+    "info": {
+        "name": "Scalable App API",
+        "description": "Collection for local development of Scalable App (auth + profile + tasks)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_postman_id": "scalable-app-collection"
+    },
+    "item": [
+        {
+            "name": "Auth - Register",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"Test@123\"\n}"
+                },
+                "url": {
+                    "raw": "{{API_URL}}/auth/register",
+                    "host": [
+                        "{{API_URL}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "register"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Auth - Login",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"Test@123\"\n}"
+                },
+                "url": {
+                    "raw": "{{API_URL}}/auth/login",
+                    "host": [
+                        "{{API_URL}}"
+                    ],
+                    "path": [
+                        "auth",
+                        "login"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Profile - Get",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{TOKEN}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{API_URL}}/profile",
+                    "host": [
+                        "{{API_URL}}"
+                    ],
+                    "path": [
+                        "profile"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Profile - Update",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{TOKEN}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{ \"name\": \"New Name\" }"
+                },
+                "url": {
+                    "raw": "{{API_URL}}/profile",
+                    "host": [
+                        "{{API_URL}}"
+                    ],
+                    "path": [
+                        "profile"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Tasks - List",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{TOKEN}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{API_URL}}/tasks",
+                    "host": [
+                        "{{API_URL}}"
+                    ],
+                    "path": [
+                        "tasks"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Tasks - Create",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{TOKEN}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{ \"title\": \"Finish report\", \"description\": \"Write summary\" }"
+                },
+                "url": {
+                    "raw": "{{API_URL}}/tasks",
+                    "host": [
+                        "{{API_URL}}"
+                    ],
+                    "path": [
+                        "tasks"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Tasks - Get by ID",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{TOKEN}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{API_URL}}/tasks/1",
+                    "host": [
+                        "{{API_URL}}"
+                    ],
+                    "path": [
+                        "tasks",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Tasks - Update",
+            "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{TOKEN}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{ \"title\": \"Updated title\", \"completed\": true }"
+                },
+                "url": {
+                    "raw": "{{API_URL}}/tasks/1",
+                    "host": [
+                        "{{API_URL}}"
+                    ],
+                    "path": [
+                        "tasks",
+                        "1"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Tasks - Delete",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{TOKEN}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{API_URL}}/tasks/1",
+                    "host": [
+                        "{{API_URL}}"
+                    ],
+                    "path": [
+                        "tasks",
+                        "1"
+                    ]
+                }
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "API_URL",
+            "value": "http://localhost:4000/api"
+        },
+        {
+            "key": "TOKEN",
+            "value": ""
+        }
+    ]
+}
